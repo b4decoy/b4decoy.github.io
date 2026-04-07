@@ -1,0 +1,1004 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pankaj Yadav | Security Analyst</title>
+<link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Rajdhani:wght@300;400;500;600;700&family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #020c06;
+    --bg2: #030f08;
+    --green: #00ff41;
+    --green2: #00c832;
+    --green-dim: #00ff4122;
+    --green-mid: #00ff4155;
+    --red: #ff2a2a;
+    --amber: #ffb300;
+    --text: #c8ffd4;
+    --text-dim: #5a8a65;
+    --border: #00ff4133;
+    --card: #050f08;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Rajdhani', sans-serif;
+    overflow-x: hidden;
+    cursor: crosshair;
+  }
+
+  /* Scan lines overlay */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 2px,
+      rgba(0,255,65,0.015) 2px,
+      rgba(0,255,65,0.015) 4px
+    );
+    pointer-events: none;
+    z-index: 9999;
+  }
+
+  /* Animated grid background */
+  .grid-bg {
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(0,255,65,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,255,65,0.04) 1px, transparent 1px);
+    background-size: 40px 40px;
+    animation: gridPulse 8s ease-in-out infinite;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  @keyframes gridPulse {
+    0%, 100% { opacity: 0.5; }
+    50% { opacity: 1; }
+  }
+
+  /* Glitch text effect */
+  @keyframes glitch {
+    0% { clip-path: inset(40% 0 61% 0); transform: translate(-2px, 0); }
+    20% { clip-path: inset(92% 0 1% 0); transform: translate(2px, 0); }
+    40% { clip-path: inset(43% 0 1% 0); transform: translate(1px, 0); }
+    60% { clip-path: inset(25% 0 58% 0); transform: translate(-1px, 0); }
+    80% { clip-path: inset(54% 0 7% 0); transform: translate(2px, 0); }
+    100% { clip-path: inset(58% 0 43% 0); transform: translate(-2px, 0); }
+  }
+
+  @keyframes flicker {
+    0%, 100% { opacity: 1; }
+    92% { opacity: 1; }
+    93% { opacity: 0.4; }
+    94% { opacity: 1; }
+    96% { opacity: 0.6; }
+    97% { opacity: 1; }
+  }
+
+  @keyframes scandown {
+    0% { transform: translateY(-100%); }
+    100% { transform: translateY(100vh); }
+  }
+
+  @keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+  }
+
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes borderGlow {
+    0%, 100% { box-shadow: 0 0 5px var(--green), inset 0 0 5px rgba(0,255,65,0.05); }
+    50% { box-shadow: 0 0 20px var(--green), 0 0 40px rgba(0,255,65,0.2), inset 0 0 10px rgba(0,255,65,0.1); }
+  }
+
+  @keyframes matrixRain {
+    0% { transform: translateY(-100%); opacity: 1; }
+    100% { transform: translateY(100vh); opacity: 0; }
+  }
+
+  /* Scan line moving */
+  .scan-line {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--green), transparent);
+    animation: scandown 6s linear infinite;
+    opacity: 0.3;
+    pointer-events: none;
+    z-index: 9998;
+  }
+
+  /* ---- HEADER / HERO ---- */
+  header {
+    position: relative;
+    z-index: 10;
+    padding: 60px 40px 40px;
+    border-bottom: 1px solid var(--border);
+    background: linear-gradient(180deg, rgba(0,255,65,0.03) 0%, transparent 100%);
+  }
+
+  .terminal-prompt {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 12px;
+    color: var(--text-dim);
+    margin-bottom: 20px;
+    letter-spacing: 2px;
+  }
+
+  .terminal-prompt span { color: var(--green); }
+
+  .hero-name {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(2.5rem, 6vw, 5rem);
+    font-weight: 900;
+    color: var(--green);
+    text-shadow: 0 0 20px rgba(0,255,65,0.5), 0 0 60px rgba(0,255,65,0.2);
+    letter-spacing: 4px;
+    line-height: 1;
+    animation: flicker 8s infinite;
+    position: relative;
+  }
+
+  .hero-name::after {
+    content: 'PANKAJ YADAV';
+    position: absolute;
+    left: 2px;
+    top: 2px;
+    color: var(--red);
+    opacity: 0.4;
+    animation: glitch 3s infinite linear;
+  }
+
+  .hero-title {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: clamp(0.8rem, 2vw, 1.1rem);
+    color: var(--green2);
+    letter-spacing: 6px;
+    margin-top: 12px;
+    text-transform: uppercase;
+  }
+
+  .hero-title .cursor {
+    display: inline-block;
+    animation: blink 1s step-end infinite;
+    color: var(--green);
+  }
+
+  .hero-meta {
+    display: flex;
+    gap: 30px;
+    margin-top: 24px;
+    flex-wrap: wrap;
+  }
+
+  .hero-meta a, .hero-meta span {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 13px;
+    color: var(--text-dim);
+    text-decoration: none;
+    transition: color 0.2s;
+    letter-spacing: 1px;
+  }
+
+  .hero-meta a:hover { color: var(--green); text-shadow: 0 0 8px var(--green); }
+
+  .hero-meta a::before { content: '> '; color: var(--green); }
+
+  /* Status badges */
+  .status-row {
+    display: flex;
+    gap: 12px;
+    margin-top: 20px;
+    flex-wrap: wrap;
+  }
+
+  .badge {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 11px;
+    padding: 4px 12px;
+    border: 1px solid;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  .badge-green { border-color: var(--green); color: var(--green); background: rgba(0,255,65,0.05); }
+  .badge-amber { border-color: var(--amber); color: var(--amber); background: rgba(255,179,0,0.05); }
+  .badge-red { border-color: var(--red); color: var(--red); background: rgba(255,42,42,0.05); }
+
+  /* ---- MAIN LAYOUT ---- */
+  main {
+    position: relative;
+    z-index: 10;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 40px 40px 80px;
+  }
+
+  /* Section headers */
+  .section-header {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 11px;
+    color: var(--text-dim);
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .section-header::before { content: '//'; color: var(--green); }
+  .section-header::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  /* ---- CARDS ---- */
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 24px;
+    position: relative;
+    transition: border-color 0.3s, box-shadow 0.3s;
+    animation: fadeInUp 0.6s ease both;
+  }
+
+  .card:hover {
+    border-color: var(--green);
+    box-shadow: 0 0 20px rgba(0,255,65,0.1);
+  }
+
+  .card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 3px; height: 100%;
+    background: var(--green);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .card:hover::before { opacity: 1; }
+
+  /* ---- SKILLS MATRIX ---- */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 16px;
+    margin-bottom: 48px;
+  }
+
+  .skill-category {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 10px;
+    color: var(--green);
+    letter-spacing: 3px;
+    margin-bottom: 14px;
+    text-transform: uppercase;
+  }
+
+  .skill-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .tag {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 11px;
+    padding: 3px 10px;
+    background: rgba(0,255,65,0.05);
+    border: 1px solid rgba(0,255,65,0.2);
+    color: var(--text);
+    transition: all 0.2s;
+    cursor: default;
+  }
+
+  .tag:hover {
+    background: rgba(0,255,65,0.15);
+    border-color: var(--green);
+    color: var(--green);
+    transform: translateY(-1px);
+  }
+
+  /* ---- EXPERIENCE TIMELINE ---- */
+  .timeline {
+    position: relative;
+    margin-bottom: 48px;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0; bottom: 0;
+    width: 1px;
+    background: linear-gradient(180deg, var(--green), transparent);
+  }
+
+  .timeline-item {
+    padding-left: 28px;
+    margin-bottom: 32px;
+    position: relative;
+    animation: fadeInUp 0.6s ease both;
+  }
+
+  .timeline-item::before {
+    content: '▶';
+    position: absolute;
+    left: -6px;
+    top: 2px;
+    color: var(--green);
+    font-size: 10px;
+  }
+
+  .job-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 6px;
+  }
+
+  .job-title {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--green);
+    letter-spacing: 1px;
+  }
+
+  .job-period {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 11px;
+    color: var(--text-dim);
+    letter-spacing: 1px;
+  }
+
+  .job-company {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 12px;
+    color: var(--green2);
+    margin-bottom: 10px;
+    letter-spacing: 2px;
+  }
+
+  .job-bullets {
+    list-style: none;
+    font-size: 14px;
+    line-height: 1.7;
+    color: var(--text-dim);
+  }
+
+  .job-bullets li::before {
+    content: '$ ';
+    color: var(--green);
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 12px;
+  }
+
+  /* ---- CERT CARDS ---- */
+  .certs-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 16px;
+    margin-bottom: 48px;
+  }
+
+  .cert-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 20px 24px;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s;
+    animation: fadeInUp 0.6s ease both;
+  }
+
+  .cert-card:hover {
+    border-color: var(--green);
+    animation: borderGlow 2s ease-in-out infinite;
+  }
+
+  .cert-icon {
+    font-size: 28px;
+    margin-bottom: 10px;
+  }
+
+  .cert-name {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--green);
+    letter-spacing: 1px;
+    margin-bottom: 4px;
+  }
+
+  .cert-issuer {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 11px;
+    color: var(--text-dim);
+    letter-spacing: 1px;
+  }
+
+  .cert-id {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 10px;
+    color: rgba(0,255,65,0.4);
+    margin-top: 8px;
+  }
+
+  /* ---- PROJECTS / PORTFOLIO ---- */
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 16px;
+    margin-bottom: 48px;
+  }
+
+  .project-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 24px;
+    position: relative;
+    transition: all 0.3s;
+    cursor: pointer;
+    animation: fadeInUp 0.6s ease both;
+  }
+
+  .project-card:hover {
+    border-color: var(--green);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 30px rgba(0,255,65,0.1);
+  }
+
+  .project-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 12px;
+  }
+
+  .project-name {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--green);
+    letter-spacing: 1px;
+  }
+
+  .project-stars {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 11px;
+    color: var(--amber);
+  }
+
+  .project-desc {
+    font-size: 13px;
+    color: var(--text-dim);
+    line-height: 1.6;
+    margin-bottom: 14px;
+  }
+
+  .project-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .project-tag {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 10px;
+    padding: 2px 8px;
+    border-radius: 0;
+    background: rgba(0,255,65,0.08);
+    border: 1px solid rgba(0,255,65,0.15);
+    color: var(--text-dim);
+  }
+
+  /* ---- STATS ROW ---- */
+  .stats-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    margin-bottom: 48px;
+  }
+
+  .stat-box {
+    background: var(--card);
+    padding: 24px 20px;
+    text-align: center;
+  }
+
+  .stat-number {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 2rem;
+    font-weight: 900;
+    color: var(--green);
+    text-shadow: 0 0 10px rgba(0,255,65,0.4);
+    display: block;
+  }
+
+  .stat-label {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 10px;
+    color: var(--text-dim);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-top: 4px;
+    display: block;
+  }
+
+  /* ---- CONTACT ---- */
+  .contact-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 12px;
+  }
+
+  .contact-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 18px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    text-decoration: none;
+    transition: all 0.3s;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 12px;
+    color: var(--text-dim);
+    letter-spacing: 1px;
+  }
+
+  .contact-item:hover {
+    border-color: var(--green);
+    color: var(--green);
+    box-shadow: 0 0 15px rgba(0,255,65,0.1);
+  }
+
+  .contact-item .icon { color: var(--green); font-size: 16px; }
+
+  /* ---- FOOTER ---- */
+  footer {
+    position: relative;
+    z-index: 10;
+    border-top: 1px solid var(--border);
+    padding: 20px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .footer-text {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 11px;
+    color: var(--text-dim);
+    letter-spacing: 2px;
+  }
+
+  .footer-text span { color: var(--green); }
+
+  /* Responsive */
+  @media (max-width: 600px) {
+    header, main, footer { padding-left: 20px; padding-right: 20px; }
+    .hero-name { font-size: 2.2rem; }
+    .hero-meta { gap: 15px; }
+  }
+
+  /* Section spacing */
+  section { margin-bottom: 48px; }
+
+  /* Animated counter */
+  .counter { display: inline-block; }
+</style>
+</head>
+<body>
+
+<div class="grid-bg"></div>
+<div class="scan-line"></div>
+
+<!-- HEADER -->
+<header>
+  <div class="terminal-prompt">
+    <span>root@github</span>:~/<span>pankaj-yadav</span> $ cat profile.json
+  </div>
+  <h1 class="hero-name">PANKAJ YADAV</h1>
+  <div class="hero-title">Security Analyst &amp; Cybersecurity Researcher<span class="cursor">_</span></div>
+  <div class="hero-meta">
+    <a href="mailto:pankaj.dec27@gmail.com">pankaj.dec27@gmail.com</a>
+    <a href="https://linkedin.com/in/chmod7x" target="_blank">linkedin/chmod7x</a>
+    <span>📍 Lucknow, UP, India</span>
+    <a href="tel:+919508212762">+91-9508212762</a>
+  </div>
+  <div class="status-row">
+    <span class="badge badge-green">● OPEN TO WORK</span>
+    <span class="badge badge-amber">7+ YRS EXPERIENCE</span>
+    <span class="badge badge-red">CEH v12 CERTIFIED</span>
+  </div>
+</header>
+
+<!-- MAIN -->
+<main>
+
+  <!-- STATS -->
+  <section>
+    <div class="section-header">system_stats.exe</div>
+    <div class="stats-row">
+      <div class="stat-box">
+        <span class="stat-number" data-target="7">0</span>
+        <span class="stat-label">Years XP</span>
+      </div>
+      <div class="stat-box">
+        <span class="stat-number" data-target="3">0</span>
+        <span class="stat-label">Certifications</span>
+      </div>
+      <div class="stat-box">
+        <span class="stat-number" data-target="35">0</span>
+        <span class="stat-label">% Threat Detection ↑</span>
+      </div>
+      <div class="stat-box">
+        <span class="stat-number" data-target="50">0</span>
+        <span class="stat-label">% Deploy Time ↓</span>
+      </div>
+      <div class="stat-box">
+        <span class="stat-number" data-target="95">0</span>
+        <span class="stat-label">% SLA Compliance</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section>
+    <div class="section-header">skill_matrix.sh</div>
+    <div class="skills-grid">
+      <div class="card" style="animation-delay:0.1s">
+        <div class="skill-category">🛡 Security & VAPT</div>
+        <div class="skill-tags">
+          <span class="tag">Penetration Testing</span>
+          <span class="tag">VAPT</span>
+          <span class="tag">Incident Response</span>
+          <span class="tag">Threat Detection</span>
+          <span class="tag">EDR</span>
+          <span class="tag">IDS/IPS</span>
+          <span class="tag">SOC Operations</span>
+          <span class="tag">CIS Hardening</span>
+        </div>
+      </div>
+      <div class="card" style="animation-delay:0.2s">
+        <div class="skill-category">📊 SIEM & Monitoring</div>
+        <div class="skill-tags">
+          <span class="tag">Wazuh SIEM</span>
+          <span class="tag">ELK Stack</span>
+          <span class="tag">Elasticsearch</span>
+          <span class="tag">Kibana</span>
+          <span class="tag">Nagios</span>
+          <span class="tag">Grafana</span>
+          <span class="tag">GuardDuty</span>
+          <span class="tag">CloudTrail</span>
+        </div>
+      </div>
+      <div class="card" style="animation-delay:0.3s">
+        <div class="skill-category">⚔ Offensive Tools</div>
+        <div class="skill-tags">
+          <span class="tag">Kali Linux</span>
+          <span class="tag">Metasploit</span>
+          <span class="tag">Burp Suite</span>
+          <span class="tag">Nmap NSE</span>
+          <span class="tag">OpenVAS</span>
+          <span class="tag">Nessus</span>
+          <span class="tag">PfSense</span>
+        </div>
+      </div>
+      <div class="card" style="animation-delay:0.4s">
+        <div class="skill-category">☁ Cloud & DevOps</div>
+        <div class="skill-tags">
+          <span class="tag">AWS EC2/IAM/S3</span>
+          <span class="tag">Azure VM</span>
+          <span class="tag">DigitalOcean</span>
+          <span class="tag">Docker</span>
+          <span class="tag">Kubernetes</span>
+          <span class="tag">Terraform</span>
+          <span class="tag">Ansible</span>
+          <span class="tag">CI/CD</span>
+        </div>
+      </div>
+      <div class="card" style="animation-delay:0.5s">
+        <div class="skill-category">🌐 Networking</div>
+        <div class="skill-tags">
+          <span class="tag">Firewalls</span>
+          <span class="tag">OpenVPN</span>
+          <span class="tag">WireGuard</span>
+          <span class="tag">TCP/IP</span>
+          <span class="tag">DNS</span>
+          <span class="tag">VLAN</span>
+          <span class="tag">Dual ISP/WAN</span>
+          <span class="tag">Wireshark</span>
+        </div>
+      </div>
+      <div class="card" style="animation-delay:0.6s">
+        <div class="skill-category">🐧 Linux & Systems</div>
+        <div class="skill-tags">
+          <span class="tag">RHEL/CentOS</span>
+          <span class="tag">Ubuntu/Debian</span>
+          <span class="tag">SELinux</span>
+          <span class="tag">PAM</span>
+          <span class="tag">SSH Hardening</span>
+          <span class="tag">Bash Scripting</span>
+          <span class="tag">Active Directory</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CERTIFICATIONS -->
+  <section>
+    <div class="section-header">certifications.verify</div>
+    <div class="certs-grid">
+      <div class="cert-card" style="animation-delay:0.1s">
+        <div class="cert-icon">🏆</div>
+        <div class="cert-name">CEH v12</div>
+        <div class="cert-issuer">EC-Council · Certified Ethical Hacker</div>
+        <div class="cert-id">EX312-50</div>
+      </div>
+      <div class="cert-card" style="animation-delay:0.2s">
+        <div class="cert-icon">🎖</div>
+        <div class="cert-name">RHCE</div>
+        <div class="cert-issuer">Red Hat · Certified Engineer</div>
+        <div class="cert-id">EX300 v7</div>
+      </div>
+      <div class="cert-card" style="animation-delay:0.3s">
+        <div class="cert-icon">🎖</div>
+        <div class="cert-name">RHCSA</div>
+        <div class="cert-issuer">Red Hat · Certified System Administrator</div>
+        <div class="cert-id">EX200 v7</div>
+      </div>
+      <div class="cert-card" style="animation-delay:0.4s">
+        <div class="cert-icon">🐳</div>
+        <div class="cert-name">Docker</div>
+        <div class="cert-issuer">KodeKloud · Docker for Beginners</div>
+        <div class="cert-id">Training Course</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PORTFOLIO PROJECTS -->
+  <section>
+    <div class="section-header">repositories.ls</div>
+    <div class="projects-grid">
+      <div class="project-card" style="animation-delay:0.1s">
+        <div class="project-header">
+          <div class="project-name">🔍 wazuh-siem-lab</div>
+          <div class="project-stars">★ SIEM</div>
+        </div>
+        <div class="project-desc">Full on-premise Wazuh SIEM deployment with custom rules for real-time threat detection, log correlation, and incident alerting across Linux/Windows endpoints.</div>
+        <div class="project-tags">
+          <span class="project-tag">Wazuh</span>
+          <span class="project-tag">ELK Stack</span>
+          <span class="project-tag">Linux</span>
+          <span class="project-tag">SIEM</span>
+        </div>
+      </div>
+      <div class="project-card" style="animation-delay:0.2s">
+        <div class="project-header">
+          <div class="project-name">🛡 aws-security-audit</div>
+          <div class="project-stars">★ Cloud</div>
+        </div>
+        <div class="project-desc">Automated AWS security auditing tool using IAM policy analysis, S3 bucket policy scanner, VPC security group review, and GuardDuty findings reporter.</div>
+        <div class="project-tags">
+          <span class="project-tag">AWS</span>
+          <span class="project-tag">IAM</span>
+          <span class="project-tag">Python</span>
+          <span class="project-tag">Bash</span>
+        </div>
+      </div>
+      <div class="project-card" style="animation-delay:0.3s">
+        <div class="project-header">
+          <div class="project-name">⚔ vapt-toolkit</div>
+          <div class="project-stars">★ VAPT</div>
+        </div>
+        <div class="project-desc">Custom VAPT automation scripts combining Nmap NSE, OpenVAS, and Burp Suite for vulnerability scanning, with auto-generated remediation reports.</div>
+        <div class="project-tags">
+          <span class="project-tag">Nmap</span>
+          <span class="project-tag">Metasploit</span>
+          <span class="project-tag">Burp Suite</span>
+          <span class="project-tag">OpenVAS</span>
+        </div>
+      </div>
+      <div class="project-card" style="animation-delay:0.4s">
+        <div class="project-header">
+          <div class="project-name">🔥 pfsense-ha-firewall</div>
+          <div class="project-stars">★ Network</div>
+        </div>
+        <div class="project-desc">PfSense dual ISP failover configuration with WAN redundancy, OpenVPN/WireGuard VPN setup, VLAN segmentation, and IDS/IPS integration.</div>
+        <div class="project-tags">
+          <span class="project-tag">PfSense</span>
+          <span class="project-tag">OpenVPN</span>
+          <span class="project-tag">WireGuard</span>
+          <span class="project-tag">Networking</span>
+        </div>
+      </div>
+      <div class="project-card" style="animation-delay:0.5s">
+        <div class="project-header">
+          <div class="project-name">🐧 linux-hardening-cis</div>
+          <div class="project-stars">★ DevSecOps</div>
+        </div>
+        <div class="project-desc">Ansible playbooks for automated CIS Benchmark hardening on RHEL/Ubuntu servers. Covers SSH, SELinux, PAM, kernel parameters, and audit logging.</div>
+        <div class="project-tags">
+          <span class="project-tag">Ansible</span>
+          <span class="project-tag">CIS</span>
+          <span class="project-tag">RHEL</span>
+          <span class="project-tag">SELinux</span>
+        </div>
+      </div>
+      <div class="project-card" style="animation-delay:0.6s">
+        <div class="project-header">
+          <div class="project-name">☁ devsecops-pipeline</div>
+          <div class="project-stars">★ CI/CD</div>
+        </div>
+        <div class="project-desc">Security-integrated CI/CD pipeline with automated vulnerability scanning, container image analysis, IaC misconfiguration detection using Terraform + Docker.</div>
+        <div class="project-tags">
+          <span class="project-tag">Terraform</span>
+          <span class="project-tag">Docker</span>
+          <span class="project-tag">CI/CD</span>
+          <span class="project-tag">Kubernetes</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section>
+    <div class="section-header">experience.log</div>
+    <div class="timeline">
+      <div class="timeline-item" style="animation-delay:0.1s">
+        <div class="job-header">
+          <div class="job-title">System Administrator / Security Consultant</div>
+          <div class="job-period">Feb 2025 – Present</div>
+        </div>
+        <div class="job-company">FREELANCER · REMOTE</div>
+        <ul class="job-bullets">
+          <li>Multi-cloud VPS management (AWS, Azure, DigitalOcean) for secure app deployments</li>
+          <li>Reduced deployment time 50% via Docker + Terraform automation</li>
+          <li>VAPT on on-premise systems with critical vulnerability remediation reports</li>
+          <li>VMware ESXi 7 test lab for isolated security vulnerability debugging</li>
+        </ul>
+      </div>
+      <div class="timeline-item" style="animation-delay:0.2s">
+        <div class="job-header">
+          <div class="job-title">System Administrator / Security Engineer</div>
+          <div class="job-period">Aug 2021 – Oct 2024</div>
+        </div>
+        <div class="job-company">LAITKOR CONSULTANCY SERVICES · LUCKNOW</div>
+        <ul class="job-bullets">
+          <li>Deployed on-premise Wazuh SIEM for real-time threat monitoring & event correlation</li>
+          <li>Improved threat detection efficiency by 35% via ELK Stack + Wazuh tuning</li>
+          <li>Vulnerability assessment on cloud workloads using Nessus, Burp Suite, AWS Inspector</li>
+          <li>PfSense dual ISP setup with OpenVPN/WireGuard VPN for secure remote access</li>
+        </ul>
+      </div>
+      <div class="timeline-item" style="animation-delay:0.3s">
+        <div class="job-header">
+          <div class="job-title">System Engineer</div>
+          <div class="job-period">Feb 2020 – Jul 2021</div>
+        </div>
+        <div class="job-company">HI-TECH COMPUTER & SECURITY · BAREILLY</div>
+        <ul class="job-bullets">
+          <li>CIS Benchmark hardening on Linux/Windows, achieving SLA compliance &gt;95%</li>
+          <li>Managed web hosting/VPS — WordPress deployments with performance optimization</li>
+        </ul>
+      </div>
+      <div class="timeline-item" style="animation-delay:0.4s">
+        <div class="job-header">
+          <div class="job-title">Assistant Engineer</div>
+          <div class="job-period">Feb 2018 – Jul 2019</div>
+        </div>
+        <div class="job-company">C.I. INFOTECH · DELHI</div>
+        <ul class="job-bullets">
+          <li>SOC operations — log analysis, incident detection using Wazuh + ELK Stack</li>
+          <li>VAPT using OpenVAS, Nmap, Metasploit, Burp Suite with remediation plans</li>
+          <li>Automated Linux deployments via Ansible for consistent and fast provisioning</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section>
+    <div class="section-header">contact.init</div>
+    <div class="contact-grid">
+      <a href="mailto:pankaj.dec27@gmail.com" class="contact-item">
+        <span class="icon">✉</span> pankaj.dec27@gmail.com
+      </a>
+      <a href="https://linkedin.com/in/chmod7x" target="_blank" class="contact-item">
+        <span class="icon">🔗</span> linkedin/chmod7x
+      </a>
+      <a href="tel:+919508212762" class="contact-item">
+        <span class="icon">📞</span> +91-9508212762
+      </a>
+      <a href="#" class="contact-item">
+        <span class="icon">📍</span> Lucknow, UP, India
+      </a>
+    </div>
+  </section>
+
+</main>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-text"><span>PANKAJ YADAV</span> · Security Analyst · 2025</div>
+  <div class="footer-text">chmod <span>7x</span> · All Rights Reserved</div>
+</footer>
+
+<script>
+  // Animated counters
+  const counters = document.querySelectorAll('[data-target]');
+  const speed = 40;
+
+  const animateCounters = () => {
+    counters.forEach(counter => {
+      const target = +counter.getAttribute('data-target');
+      const current = +counter.innerText;
+      const increment = target / speed;
+      if (current < target) {
+        counter.innerText = Math.ceil(current + increment);
+        setTimeout(animateCounters, 30);
+      } else {
+        counter.innerText = target;
+      }
+    });
+  };
+
+  // Trigger when in view
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        animateCounters();
+        observer.disconnect();
+      }
+    });
+  });
+
+  const statsRow = document.querySelector('.stats-row');
+  if (statsRow) observer.observe(statsRow);
+
+  // Typewriter for title
+  const titleEl = document.querySelector('.hero-title');
+  const text = 'Security Analyst & Cybersecurity Researcher';
+  let i = 0;
+  titleEl.innerHTML = '<span class="cursor">_</span>';
+
+  const type = () => {
+    if (i < text.length) {
+      titleEl.innerHTML = text.slice(0, i + 1) + '<span class="cursor">_</span>';
+      i++;
+      setTimeout(type, 50);
+    }
+  };
+  setTimeout(type, 500);
+</script>
+</body>
+</html>
+
